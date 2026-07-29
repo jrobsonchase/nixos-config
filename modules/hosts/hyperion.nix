@@ -101,6 +101,7 @@
         mosh
         vim
         deno
+        innernet
       ];
 
       programs.tmux = {
@@ -109,6 +110,17 @@
           sensible
           power-theme
         ];
+      };
+
+      systemd = {
+        packages = [ pkgs.innernet ];
+        targets = {
+          innernet-interfaces = {
+            description = "All innernet servers";
+            wantedBy = [ "multi-user.target" ];
+            wants = (map (i: "innernet-server@${i}.service") [ "rcnet" ]);
+          };
+        };
       };
 
       services.tailscale.enable = true;
