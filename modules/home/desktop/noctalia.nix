@@ -135,25 +135,23 @@
                   concave_edge_corners = false;
                   margin_ends = 0;
                   padding = 14;
-                  widget_spacing = 6;
+                  widget_spacing = 12;
                   start = [
                     "launcher"
                     "workspaces"
                   ];
                   center = [
-                    "clock"
-                    "weather"
+                    "cpu"
+                    "memory"
                   ];
                   end = [
                     "tray"
-                    "notifications"
-                    "cpu"
-                    "memory"
                     "volume"
                     "network"
                     "bluetooth"
                     "battery"
-                    "control-center"
+                    "weather"
+                    "clock"
                   ];
                   dead_zone.actions = {
                     left = "panel-toggle launcher";
