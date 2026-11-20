@@ -76,6 +76,17 @@
       };
       services.tailscale.enable = true;
 
+      systemd = {
+        packages = [ pkgs.innernet ];
+        targets = {
+          innernet-interfaces = {
+            description = "All innernet servers";
+            wantedBy = [ "multi-user.target" ];
+            wants = (map (i: "innernet@${i}.service") [ "rcnet" ]);
+          };
+        };
+      };
+
       services.nix-serve = {
         enable = true;
         secretKeyFile = "/var/nix-serve-key";
@@ -322,6 +333,7 @@
         rocmPackages.rocminfo
         nvtopPackages.amd
         podman-compose
+        innernet
       ];
 
       services.ntopng.enable = false;
