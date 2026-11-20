@@ -194,6 +194,38 @@
                   # xtc-probability = 0.5;
                   # min-p = 0.02;
                 };
+              "groundhog-1" =
+                let
+                  kvdt = "q8_0";
+                in
+                {
+                  # hf-repo = "unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL";
+                  hf-repo = "PsychoLogic/groundhog-1-IQ3_M-GGUF:IQ3_M";
+                  # spec-type = "draft-mtp";
+                  # spec-draft-n-max = 2;
+                  no-mmproj = "1";
+                  # temperature = "1.0";
+                  # top-p = "0.95";
+                  # top-k = 64;
+                  # c = 131072;
+                  # n = 8192;
+                  c = 65535;
+                  b = 2048;
+                  ub = 2048;
+                  n = 4096;
+                  ctk = kvdt;
+                  ctv = kvdt;
+                  ctkd = kvdt;
+                  ctvd = kvdt;
+                  # reasoning-budget = 2048;
+                  # cpu-moe = "1";
+                  # dry-multiplier = 0.8;
+                  # dry-base = 1.75;
+                  # dry-allowed-length = 2;
+                  # xtc-threshold = 0.1;
+                  # xtc-probability = 0.5;
+                  # min-p = 0.02;
+                };
               gemma4-nothink = gemma4 // {
                 reasoning = "off";
               };
