@@ -148,6 +148,7 @@
         acpi
         vim
         lsof
+        waypipe
       ];
 
       programs.dconf.enable = true;
