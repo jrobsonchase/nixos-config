@@ -147,6 +147,8 @@
                   end = [
                     "tray"
                     "notifications"
+                    "cpu"
+                    "memory"
                     "volume"
                     "network"
                     "bluetooth"
@@ -162,6 +164,17 @@
                 # Noctalia owns org.freedesktop.Notifications; dunst is disabled
                 # by the sway module while this is enabled.
                 notification.enable_daemon = true;
+
+                widget = {
+                  cpu = {
+                    type = "sysmon";
+                    stat = "cpu_usage";
+                  };
+                  memory = {
+                    type = "sysmon";
+                    stat = "ram_pct";
+                  };
+                };
               }
               // optionalAttrs (cfg.calendarAccounts != { }) {
                 calendar = {
