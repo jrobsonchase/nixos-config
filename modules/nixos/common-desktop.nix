@@ -116,6 +116,8 @@
         "Comodo AAA Services root"
       ];
 
+      security.polkit.enable = true;
+
       services.pipewire = {
         extraConfig.pipewire = {
           "10-zeroconf" = {
@@ -148,6 +150,7 @@
         acpi
         vim
         lsof
+        keepassxc
       ];
 
       programs.dconf.enable = true;
