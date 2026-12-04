@@ -151,6 +151,7 @@
         vim
         lsof
         keepassxc
+        waypipe
       ];
 
       programs.dconf.enable = true;

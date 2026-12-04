@@ -10,6 +10,11 @@ let
   inherit (inputPackages) home-manager;
 in
 {
+  brscan4 = prev.brscan4.overrideAttrs (attrs: {
+    passthru = (attrs.passthru or { }) // {
+      saneBackendNames = [ "brother4" ];
+    };
+  });
   chainctl = final.callPackage ./chainctl.nix { };
   crossRpi5 = import inputs.nixpkgs {
     system = "x86_64-linux";
