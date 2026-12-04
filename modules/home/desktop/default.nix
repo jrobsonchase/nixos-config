@@ -42,7 +42,6 @@
             ibus
             libnotify
             pavucontrol
-            keepassxc
             system-config-printer
             yubioath-flutter
             moonlight-qt
@@ -76,6 +75,43 @@
           };
         };
 
+        programs.keepassxc = {
+          autostart = true;
+          enable = true;
+          # TODO: migrate to new keeshare so the legacy key doesn't need to be in the config
+          # settings = {
+          #   General.ConfigVersion = 2;
+          #   # For available settings, see https://github.com/keepassxreboot/keepassxc/blob/develop/src/core/Config.cpp
+          #   FdoSecrets = {
+          #     ConfirmAccessItem = false;
+          #     Enabled = true; # Enable Secret Service Integration
+          #   };
+          #   Browser = {
+          #     CustomProxyLocation = "";
+          #     Enabled = true;
+          #   };
+          #   GUI = {
+          #     ApplicationTheme = "dark";
+          #     MinimizeOnClose = true;
+          #     ShowTrayIcon = true;
+          #     MinimizeOnStartup = true;
+          #     TrayIconAppearance = "monochrome-light";
+          #   };
+          #   KeeShare = {
+          #     AllowImport = true;
+          #     AllowExport = true;
+          #   };
+          #   PasswordGenerator = {
+          #     AdditionalChars = "\"!@#$%^&*(_-=\"";
+          #     ExcludedChars = "";
+          #     AdvancedMode = true;
+          #     Length = 16;
+          #     Logograms = false;
+          #   };
+          #   Security.LockDatabaseIdle = false;
+          # };
+        };
+
         programs = {
           alacritty.enable = true;
         };
@@ -97,6 +133,8 @@
         xsession.profileExtra = ''
           systemctl --user import-environment PATH
         '';
+
+        xdg.autostart.enable = true;
       };
     };
 }
