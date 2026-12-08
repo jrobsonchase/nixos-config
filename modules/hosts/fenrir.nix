@@ -334,6 +334,7 @@
         self.homeModules.opencode
         self.homeModules.claude
         self.homeModules.pi
+        self.homeModules.hex
       ];
 
       noctalia.calendarAccounts.work = {

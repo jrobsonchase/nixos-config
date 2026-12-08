@@ -77,6 +77,14 @@
       url = "github:borismus/supernote-cli";
       flake = false;
     };
+
+    # Local voice dictation. Its docs say to follow the system nixpkgs so the
+    # Vulkan driver and glibc match, or Settings finds no adapter.
+    hex = {
+      url = "github:anomalyco/hex";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
   };
 
   outputs =

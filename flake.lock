@@ -484,6 +484,29 @@
         "type": "gitlab"
       }
     },
+    "hex": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796729668,
+        "narHash": "sha256-9iFCvnB+Yf4HLR5sh2f1idU5If7KIz0J1Fhm5nSUcTc=",
+        "owner": "anomalyco",
+        "repo": "hex",
+        "rev": "0bc0d8db1405de272ee18320728a89ab95e9ddcc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "hex",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -903,6 +926,7 @@
         "fenix": "fenix",
         "flake-parts": "flake-parts_2",
         "flake-schemas": "flake-schemas",
+        "hex": "hex",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "llm-agents": "llm-agents",
