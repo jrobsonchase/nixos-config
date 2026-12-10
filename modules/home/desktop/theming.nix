@@ -11,6 +11,12 @@
       stylix = {
         enable = true;
         autoEnable = false;
+
+        # Both inputs track their unstable branches, so for a few weeks
+        # after each NixOS release Home Manager reports the next release
+        # (e.g. 27.05) while Stylix master still reports the current one
+        # (e.g. 26.11). The check only compares those strings, so skip it.
+        enableReleaseChecks = false;
         polarity = "dark";
 
         base16Scheme = "${pkgs.base16-schemes}/share/themes/monokai.yaml";
