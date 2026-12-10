@@ -22,6 +22,16 @@ in
       '';
     });
   };
+  # The Noctalia lock screen drives fprintd itself over D-Bus and runs PAM
+  # only for the password path. Upstream builds the PAM helper against the
+  # "login" service, which greetd also substacks and which carries
+  # pam_fprintd, so a typed password had to wait for a second scan. Give the
+  # lock screen its own service instead; common-desktop defines it without
+  # fprintAuth.
+  noctalia = prev.noctalia.overrideAttrs (old: {
+    mesonFlags = (old.mesonFlags or [ ]) ++ [ "-Dpam_service=noctalia" ];
+  });
+
   brscan4 = prev.brscan4.overrideAttrs (attrs: {
     passthru = (attrs.passthru or { }) // {
       saneBackendNames = [ "brother4" ];

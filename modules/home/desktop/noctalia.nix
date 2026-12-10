@@ -163,6 +163,12 @@
                 # by the sway module while this is enabled.
                 notification.enable_daemon = true;
 
+                # The lock screen claims the fprintd reader itself while the
+                # password field is open, so fingerprint and password are
+                # both available at once. Its PAM service (see the noctalia
+                # overlay) carries no pam_fprintd.
+                lockscreen.fingerprint = true;
+
                 widget = {
                   cpu = {
                     type = "sysmon";

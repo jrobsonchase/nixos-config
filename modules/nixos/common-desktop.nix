@@ -71,6 +71,13 @@
         displayManager.lightdm.enable = lib.mkDefault false;
       };
 
+      # PAM service for the Noctalia lock screen; the noctalia overlay builds
+      # the PAM helper against it. Fingerprint unlock comes from Noctalia
+      # talking to fprintd directly, so this stack stays password-only and a
+      # typed password is checked at once instead of after a fingerprint
+      # prompt.
+      security.pam.services.noctalia.fprintAuth = false;
+
       # Noctalia Greeter replaces the previous gtkgreet-in-sway login setup.
       services.displayManager.noctalia-greeter = {
         enable = true;
@@ -82,6 +89,13 @@
         settings = {
           session.default = "Sway";
           user.default = "josh";
+          # The greeter only starts PAM when the password field is submitted,
+          # and greetd exposes a single serialized PAM conversation, so the
+          # greeter cannot offer fingerprint and password at the same time.
+          # Allowing an empty submit lets Enter start pam_fprintd right away;
+          # a typed password is still checked by pam_unix once the fingerprint
+          # attempt succeeds, fails, or times out.
+          auth.allow_empty_password = true;
           cursor.size = 32;
           keyboard = {
             layout = "us";
