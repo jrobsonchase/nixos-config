@@ -158,7 +158,7 @@
 
 
       services.nix-serve = {
-        enable = true;
+        enable = false;
         secretKeyFile = "/var/nix-serve-key";
       };
 
@@ -604,7 +604,13 @@
         self.homeModules.josh-sway-full
         self.homeModules.josh-umbriel-full
         self.homeModules.opencode
+        self.homeModules.paseo
       ];
+
+      programs.paseo = {
+        enable = true;
+        desktop = true;
+      };
 
       programs.gpg.scdaemonSettings.disable-ccid = false;
     };
