@@ -54,7 +54,7 @@
           agent_servers = {
             opencode = {
               type = "custom";
-              command = "opencode";
+              command = "opencode2";
               args = [
                 "acp"
               ];
