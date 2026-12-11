@@ -1,0 +1,8 @@
+{
+  "id": "jj-worktree",
+  "name": "Jujutsu worktrees",
+  "description": "Create Paseo worktree workspaces as Jujutsu workspaces in colocated jj repositories.",
+  "requirements": {
+    "paseo": ">=0.21.5"
+  }
+}
