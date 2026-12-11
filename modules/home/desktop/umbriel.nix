@@ -24,6 +24,22 @@
       defaults = upstream // {
         keybinds = removeAttrs upstream.keybinds removedKeybinds;
       };
+
+      # Windows opened during a Sunshine stream go to the virtual output the
+      # session script creates. When it does not exist, Umbriel ignores
+      # default_output and opens the window as usual.
+      windowRules = defaults.window_rule ++ [
+        {
+          match.app_id = "^steam$";
+          match.title = "[Bb]ig [Pp]icture";
+          default_output = "sunshine";
+          default_fullscreen = true;
+        }
+        {
+          match.app_id = "^steam_app_";
+          default_output = "sunshine";
+        }
+      ];
     in
     {
       # The upstream module adds programs.umbriel.{enable,package,settings}.
@@ -74,6 +90,18 @@
             "Mod+Grave" = "spawn noctalia msg panel-toggle control-center";
             "Mod+Shift+Grave" = "spawn noctalia msg notification-clear-active";
           };
+          window_rule = windowRules;
+
+          # XWayland games pick their fullscreen size from the X11 primary
+          # output. Point it at the stream's virtual output so games not using
+          # Wine's Wayland driver do not size themselves for a physical monitor.
+          general.xwayland_primary_output = "sunshine";
+
+          # The Sunshine session script fills this in while a stream is active
+          # so Steam's main window does not steal focus back to a physical
+          # monitor when Big Picture closes.
+          include.optional.files = [ "~/.config/umbriel/sunshine.toml" ];
+
           input.focus.follows_mouse = "sloppy";
           # The same scroll direction as the sway touchpad.
           input.touchpad.natural_scroll = true;
@@ -109,6 +137,11 @@
             "umbriel"
             "gtk"
           ];
+        };
+
+        home.sessionVariables = {
+          PROTON_USE_WAYLAND = "1";
+          WAYLANDDRV_PRIMARY_MONITOR = "sunshine";
         };
       };
     };

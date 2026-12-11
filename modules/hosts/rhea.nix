@@ -8,7 +8,72 @@
       modulesPath,
       ...
     }:
+    let
+      # Runs around each Sunshine stream. The systemd user service clears
+      # PATH, so give the script its commands explicitly.
+      sunshineOutput = pkgs.writeShellApplication {
+        name = "umbriel-output.sh";
+        runtimeInputs = [
+          pkgs.coreutils
+          pkgs.jq
+          inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default
+        ];
+        text = ''
+          name=sunshine
+          rule_file="$HOME/.config/umbriel/sunshine.toml"
 
+          case "''${1:-}" in
+              create)
+                  # This include is optional in the Umbriel config. Filling it only for
+                  # the session keeps Steam's main window from taking focus back to a
+                  # physical monitor when Big Picture closes.
+                  mkdir -p "''${rule_file%/*}"
+                  printf '%s\n' \
+                      '[[window_rule]]' \
+                      'match.app_id = "^steam$"' \
+                      'match.title = "^Steam$"' \
+                      'default_focused = false' > "$rule_file"
+                  umbriel msg config-reload >/dev/null 2>&1 || true
+
+                  umbriel output-destroy "$name" >/dev/null 2>&1 || true
+                  umbriel output-create "$name" \
+                      "''${SUNSHINE_CLIENT_WIDTH:-1920}x''${SUNSHINE_CLIENT_HEIGHT:-1080}@''${SUNSHINE_CLIENT_FPS:-60}" >/dev/null
+                  ;;
+              remove)
+                  # Give windows that the app's undo command is closing up to 5 seconds to
+                  # go away, so they do not flash onto a physical monitor.
+                  i=0
+                  while [ "$i" -lt 25 ]; do
+                      left="$(umbriel windows --json |
+                          jq --arg out "$name:" '[.[] | select(.workspace | startswith($out))] | length')"
+                      if [ "$left" = 0 ]; then
+                          break
+                      fi
+                      sleep 0.2
+                      i=$((i + 1))
+                  done
+                  # Move what is left to the focused workspace of another output, so it
+                  # does not return to the next session's output (see below).
+                  target="$(umbriel workspaces --json |
+                      jq -r --arg out "$name" '[.[] | select(.output != $out and .active)]
+                          | (map(select(.focused)) + .) | first | "\(.name)/\(.output)" // empty')"
+                  if [ -n "$target" ]; then
+                      umbriel windows --json |
+                          jq -r --arg out "$name:" '.[] | select(.workspace | startswith($out)) | .id' |
+                          while IFS= read -r id; do
+                              umbriel msg window-focus "$id"
+                              umbriel msg window-move-to-workspace-silent "$target"
+                          done
+                  fi
+                  umbriel output-destroy "$name" >/dev/null 2>&1 || true
+
+                  : > "$rule_file"
+                  umbriel msg config-reload >/dev/null 2>&1 || true
+                  ;;
+          esac
+        '';
+      };
+    in
     {
       imports = [
         ./_rhea/hardware.nix
@@ -58,6 +123,14 @@
         autoStart = true;
         settings = {
           sunshine_name = "rhea-linux";
+          capture = "wlr";
+          output_name = "sunshine";
+          global_prep_cmd = builtins.toJSON [
+            {
+              do = "${sunshineOutput}/bin/umbriel-output.sh create";
+              undo = "${sunshineOutput}/bin/umbriel-output.sh remove";
+            }
+          ];
         };
         applications = {
           apps = [
@@ -66,9 +139,15 @@
               image-path = "desktop.png";
             }
             {
-              name = "Steam";
+              name = "Steam Big Picture";
               detached = [
                 "${pkgs.steam}/bin/steam steam://open/bigpicture"
+              ];
+              prep-cmd = [
+                {
+                  do = "";
+                  undo = "${pkgs.steam}/bin/steam steam://close/bigpicture";
+                }
               ];
               image-path = "steam.png";
             }
@@ -523,6 +602,7 @@
     {
       imports = [
         self.homeModules.josh-sway-full
+        self.homeModules.josh-umbriel-full
         self.homeModules.opencode
       ];
 
