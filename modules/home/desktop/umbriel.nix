@@ -57,11 +57,13 @@
               repeat = false;
             };
 
+            "Mod+E" = "layout-toggle-split";
+
             # Mod+Shift+HJKL in addition to the default Mod+Shift+arrows.
-            "Mod+Shift+H" = "window-consume-or-expel-left";
+            "Mod+Shift+H" = "window-move-or-output-left";
             "Mod+Shift+J" = "window-move-down";
             "Mod+Shift+K" = "window-move-up";
-            "Mod+Shift+L" = "window-consume-or-expel-right";
+            "Mod+Shift+L" = "window-move-or-output-right";
 
             "Mod+MouseMiddle" = "layout-scroll-drag";
 
@@ -143,6 +145,7 @@
             cross_output_switch = "pull";
           };
           layout = {
+            mode = "dwindle";
             extent_presets = [
               0.382
               0.5
