@@ -163,6 +163,33 @@
                 # by the sway module while this is enabled.
                 notification.enable_daemon = true;
 
+                idle = {
+                  behavior_order = [
+                    "lock"
+                    "screen-off"
+                    "suspend"
+                  ];
+
+                  behavior = {
+                    lock = {
+                      timeout = 600;
+                      action = "lock";
+                      enabled = true;
+                    };
+
+                    screen-off = {
+                      timeout = 660;
+                      action = "screen_off";
+                      enabled = true;
+                    };
+                    suspend = {
+                      timeout = 900;
+                      action = "lock_and_suspend";
+                      enabled = false;
+                    };
+                  };
+                };
+
                 # The lock screen claims the fprintd reader itself while the
                 # password field is open, so fingerprint and password are
                 # both available at once. Its PAM service (see the noctalia
