@@ -421,10 +421,9 @@
           ];
           script = ''
             for node in $(podman ps --filter label=io.x-k8s.kind.cluster --format '{{.Names}}'); do
-              podman exec "$node" sh -c 'awk "\$2 ~ /^\/dev\// {print \$2}" /proc/mounts' |
-                sort -u |
+              podman exec "$node" sh -c 'awk "\$4 ~ /\/\/deleted$/ && \$5 ~ /^\/dev\// {print \$5}" /proc/self/mountinfo' |
                 while read -r dev; do
-                  [ -e "$dev" ] || podman exec "$node" umount "$dev"
+                  podman exec "$node" umount "$dev"
                 done
             done
           '';
