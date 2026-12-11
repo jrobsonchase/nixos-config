@@ -20,6 +20,7 @@
         inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
         (modulesPath + "/services/hardware/sane_extra_backends/brscan4.nix")
         self.nixosModules.common-desktop
+        self.nixosModules.innernet
         inputs.sops-nix.nixosModules.sops
         inputs.private.nixosModules.default
       ];
@@ -114,16 +115,6 @@
         "127.0.0.1 registry.local"
       ];
 
-      systemd = {
-        packages = [ pkgs.innernet ];
-        targets = {
-          innernet-interfaces = {
-            description = "All innernet servers";
-            wantedBy = [ "multi-user.target" ];
-            wants = (map (i: "innernet@${i}.service") [ "rcnet" ]);
-          };
-        };
-      };
 
       services.tailscale.enable = true;
 
@@ -247,7 +238,6 @@
         xdg-utils
         podman-compose
         qemu_kvm # claude-desktop cowork finds qemu-system-x86_64 via PATH
-        innernet
       ];
 
       # Claude Desktop's cowork VM probes hardcoded FHS paths for its firmware

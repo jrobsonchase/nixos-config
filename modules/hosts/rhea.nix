@@ -15,6 +15,7 @@
         inputs.private.nixosModules.default
         (modulesPath + "/services/hardware/sane_extra_backends/brscan4.nix")
         self.nixosModules.common-desktop
+        self.nixosModules.innernet
         inputs.sops-nix.nixosModules.sops
       ];
 
@@ -76,16 +77,6 @@
       };
       services.tailscale.enable = true;
 
-      systemd = {
-        packages = [ pkgs.innernet ];
-        targets = {
-          innernet-interfaces = {
-            description = "All innernet servers";
-            wantedBy = [ "multi-user.target" ];
-            wants = (map (i: "innernet@${i}.service") [ "rcnet" ]);
-          };
-        };
-      };
 
       services.nix-serve = {
         enable = true;
@@ -365,7 +356,6 @@
         rocmPackages.rocminfo
         nvtopPackages.amd
         podman-compose
-        innernet
       ];
 
       services.ntopng.enable = false;
