@@ -320,6 +320,7 @@
     {
       imports = [
         self.homeModules.josh-sway-full
+        self.homeModules.josh-umbriel-full
         self.homeModules.gitsign
         self.homeModules.opencode
         self.homeModules.claude

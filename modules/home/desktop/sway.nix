@@ -77,6 +77,9 @@
           in
           {
             enable = true;
+            # Run only in Sway. graphical-session.target (the default) also
+            # starts in other sessions, such as Umbriel, where swaymsg fails.
+            systemdTargets = [ "sway-session.target" ];
             timeouts = [
               {
                 timeout = 300;

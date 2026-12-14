@@ -85,6 +85,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+
+    # Umbriel compositor (Noctalia project). Its docs say not to follow
+    # nixpkgs, or the store paths miss the noctalia Cachix cache. The
+    # cachix branch tracks the last commit that CI cached.
+    umbriel = {
+      url = "github:noctalia-dev/umbriel/cachix";
+    };
   };
 
   outputs =
@@ -97,12 +104,14 @@
       "https://nix-community.cachix.org"
       "https://zed.cachix.org"
       "https://cache.numtide.com"
+      "https://noctalia.cachix.org"
     ];
     extra-trusted-public-keys = [
       "jrobsonchase.cachix.org-1:YOmfoK1M7kCwfC/RirSXLck9bplLNFh6U/syn1q/H84="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "zed.cachix.org-1:/pHQ6dpMsAZk2DiP4WCL0p9YDNKWj2Q5FL20bNmw1cU="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
   };
 }

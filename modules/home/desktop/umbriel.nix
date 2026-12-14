@@ -1,0 +1,115 @@
+{ inputs, ... }:
+{
+  flake.homeModules.umbriel =
+    {
+      pkgs,
+      lib,
+      config,
+      ...
+    }:
+    let
+      cfg = config.programs.umbriel;
+      system = pkgs.stdenv.hostPlatform.system;
+
+      # The same file the package installs as share/umbriel/config.toml.
+      # Read it from the flake source so evaluation needs no build.
+      upstream = lib.importTOML "${inputs.umbriel}/examples/config.toml";
+
+      # Upstream binds to drop. An override can only change a bind, so these
+      # come out of the upstream data before the merge.
+      removedKeybinds = [
+        # The launcher moves from a lone Mod tap to Mod+D, as in sway.
+        "Mod"
+      ];
+      defaults = upstream // {
+        keybinds = removeAttrs upstream.keybinds removedKeybinds;
+      };
+    in
+    {
+      # The upstream module adds programs.umbriel.{enable,package,settings}.
+      # The session itself (umbriel.desktop, systemd units) comes from the
+      # upstream NixOS module in common-desktop.
+      imports = [ inputs.umbriel.homeModules.default ];
+
+      config = lib.mkIf cfg.enable {
+        # Start from the upstream starting config as data, then change it.
+        programs.umbriel.settings = lib.recursiveUpdate defaults {
+          general.autostart = lib.optional config.noctalia.enable "noctalia";
+          keybinds = {
+            "Mod+Return" = {
+              action = "spawn ${lib.getExe pkgs.alacritty}";
+              repeat = false;
+            };
+
+            # Mod+Shift+HJKL in addition to the default Mod+Shift+arrows.
+            "Mod+Shift+H" = "window-consume-or-expel-left";
+            "Mod+Shift+J" = "window-move-down";
+            "Mod+Shift+K" = "window-move-up";
+            "Mod+Shift+L" = "window-consume-or-expel-right";
+
+            "Mod+MouseMiddle" = "layout-scroll-drag";
+
+            # Cycle through all windows, floating ones included. Directional
+            # focus skips floating windows in the scrolling layout. This
+            # replaces the default Mod+Tab (scratchpad-focus-next).
+            "Mod+Tab" = "window-focus-next";
+            "Mod+Shift+Tab" = "window-focus-previous";
+
+            # Session keys as in sway: Mod+Escape locks and Mod+Shift+Escape
+            # quits. The shortcut inhibitor toggle moves from Mod+Shift+Escape
+            # to Mod+Ctrl+Escape, so apps that grab the keyboard can still be
+            # escaped.
+            "Mod+Escape" = "spawn ${pkgs.systemd}/bin/loginctl lock-session";
+            "Mod+Shift+Escape" = "session-quit";
+            "Mod+Ctrl+Escape" = {
+              action = "shortcuts-inhibit-toggle";
+              allow_when_inhibited = true;
+              repeat = false;
+            };
+          }
+          # The Noctalia launcher, control-center, and notification keys from sway.
+          // lib.optionalAttrs config.noctalia.enable {
+            "Mod+D" = "spawn noctalia msg panel-toggle launcher";
+            "Mod+C" = "spawn noctalia msg panel-toggle control-center notifications";
+            "Mod+Grave" = "spawn noctalia msg panel-toggle control-center";
+            "Mod+Shift+Grave" = "spawn noctalia msg notification-clear-active";
+          };
+          input.focus.follows_mouse = "sloppy";
+          # The same scroll direction as the sway touchpad.
+          input.touchpad.natural_scroll = true;
+          # The same layout as the sway outputs. Positions are logical.
+          output = {
+            "DP-3" = {
+              scale = 1.0;
+              position = [
+                0
+                0
+              ];
+            };
+            "eDP-1" = {
+              scale = 1.25;
+              position = [
+                3840
+                588
+              ];
+            };
+          };
+        };
+
+        # Home Manager points xdg-desktop-portal at the user profile, so the
+        # Umbriel portal and its per-desktop preferences must be listed here
+        # too, or the "common" wlr;gtk default from the sway module wins.
+        xdg.portal = {
+          enable = true;
+          extraPortals = [
+            inputs.umbriel.packages.${system}.xdg-desktop-portal-umbriel
+            pkgs.xdg-desktop-portal-gtk
+          ];
+          config.umbriel.default = [
+            "umbriel"
+            "gtk"
+          ];
+        };
+      };
+    };
+}

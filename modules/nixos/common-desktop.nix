@@ -14,6 +14,7 @@
     {
       imports = [
         inputs.determinate.nixosModules.default
+        inputs.umbriel.nixosModules.default
       ];
 
       nix = {
@@ -167,6 +168,12 @@
         keepassxc
         waypipe
       ];
+
+      # Umbriel compositor (from the Noctalia project). The upstream flake
+      # module replaces the nixpkgs one and adds the session file the greeter
+      # lists, its systemd user units, and its portal. The user config comes
+      # from the Home Manager umbriel module.
+      programs.umbriel.enable = true;
 
       programs.dconf.enable = true;
       services.acpid.enable = false;
