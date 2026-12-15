@@ -167,7 +167,7 @@
                   behavior_order = [
                     "lock"
                     "screen-off"
-                    "suspend"
+                    "battery-suspend"
                   ];
 
                   behavior = {
@@ -176,16 +176,16 @@
                       action = "lock";
                       enabled = true;
                     };
-
                     screen-off = {
                       timeout = 660;
                       action = "screen_off";
                       enabled = true;
                     };
-                    suspend = {
+                    battery-suspend = {
+                      enabled = true;
                       timeout = 900;
-                      action = "lock_and_suspend";
-                      enabled = false;
+                      action = "command";
+                      command = "sh -c 'if command -v upower 2>&1 >/dev/null && upower -i $(upower -e | grep BAT | head -n1) | grep -q \"state:.*discharging\" && grep -q 0 /sys/class/power_supply/AC*/online 2>/dev/null; then noctalia msg lock; systemctl suspend; fi'";
                     };
                   };
                 };
