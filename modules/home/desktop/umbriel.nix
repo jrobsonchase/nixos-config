@@ -59,6 +59,16 @@
 
             "Mod+E" = "layout-toggle-split";
 
+            "Mod+Shift+P" = {
+              action = "window-toggle-pinned";
+              repeat = false;
+            };
+
+            "Mod+P" = {
+              action = "spawn ${lib.getExe pkgs.noctalia} msg screenshot-region";
+              repeat = false;
+            };
+
             # Mod+Shift+HJKL in addition to the default Mod+Shift+arrows.
             "Mod+Shift+H" = "window-move-or-output-left";
             "Mod+Shift+J" = "window-move-down";
