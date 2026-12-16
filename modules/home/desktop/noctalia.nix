@@ -163,6 +163,33 @@
                 # by the sway module while this is enabled.
                 notification.enable_daemon = true;
 
+                idle = {
+                  behavior_order = [
+                    "lock"
+                    "screen-off"
+                    "battery-suspend"
+                  ];
+
+                  behavior = {
+                    lock = {
+                      timeout = 600;
+                      action = "lock";
+                      enabled = true;
+                    };
+                    screen-off = {
+                      timeout = 660;
+                      action = "screen_off";
+                      enabled = true;
+                    };
+                    battery-suspend = {
+                      enabled = true;
+                      timeout = 900;
+                      action = "command";
+                      command = "sh -c 'if command -v upower 2>&1 >/dev/null && upower -i $(upower -e | grep BAT | head -n1) | grep -q \"state:.*discharging\" && grep -q 0 /sys/class/power_supply/AC*/online 2>/dev/null; then noctalia msg lock; systemctl suspend; fi'";
+                    };
+                  };
+                };
+
                 # The lock screen claims the fprintd reader itself while the
                 # password field is open, so fingerprint and password are
                 # both available at once. Its PAM service (see the noctalia

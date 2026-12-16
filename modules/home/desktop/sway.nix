@@ -65,37 +65,6 @@
         services.screen-locker = {
           enable = false;
         };
-        services.swayidle =
-          let
-            swayLock =
-              if config.noctalia.enable then
-                "${noctalia} msg session lock"
-              else
-                "${pkgs.swaylock}/bin/swaylock -f -c 000000";
-            lockCmd = "${pkgs.systemd}/bin/loginctl lock-session";
-            dpmsCmd = "${pkgs.swayfx}/bin/swaymsg output '*' dpms";
-          in
-          {
-            enable = true;
-            # Run only in Sway. graphical-session.target (the default) also
-            # starts in other sessions, such as Umbriel, where swaymsg fails.
-            systemdTargets = [ "sway-session.target" ];
-            timeouts = [
-              {
-                timeout = 300;
-                command = lockCmd;
-              }
-              {
-                timeout = 330;
-                command = "${dpmsCmd} off";
-                resumeCommand = "${dpmsCmd} on";
-              }
-            ];
-            events = {
-              before-sleep = lockCmd;
-              lock = swayLock;
-            };
-          };
         xdg.portal = {
           enable = true;
           extraPortals = with pkgs; [

@@ -11,6 +11,10 @@
         self.homeModules.agents
       ];
 
+      home.packages = [
+        pkgs.llm-agents.opencode2-desktop
+      ];
+
       programs.opencode = {
         package = pkgs.llm-agents.opencode2;
         enable = true;
