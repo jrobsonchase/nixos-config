@@ -89,7 +89,21 @@
             "Mod+C" = "spawn noctalia msg panel-toggle control-center notifications";
             "Mod+Grave" = "spawn noctalia msg panel-toggle control-center";
             "Mod+Shift+Grave" = "spawn noctalia msg notification-clear-active";
-          };
+          }
+          // lib.pipe (lib.range 0 9) [
+            (map (n: [
+              {
+                name = "Mod+${toString n}";
+                value = "workspace-switch ${toString n} --create";
+              }
+              {
+                name = "Mod+Shift+${toString n}";
+                value = "window-move-to-workspace ${toString n} --create";
+              }
+            ]))
+            lib.flatten
+            builtins.listToAttrs
+          ];
           window_rule = windowRules;
 
           # XWayland games pick their fullscreen size from the X11 primary
@@ -113,6 +127,7 @@
                 0
                 0
               ];
+              workspaces = "global";
             };
             "eDP-1" = {
               scale = 1.25;
@@ -120,10 +135,23 @@
                 3840
                 588
               ];
+              workspaces = "global";
             };
           };
           workspaces = {
             back_and_forth = true;
+            cross_output_switch = "pull";
+          };
+          layout = {
+            extent_presets = [
+              0.382
+              0.5
+              0.618
+              1.0
+            ];
+            scrolling = {
+              default_extent_fraction = 0.5;
+            };
           };
         };
 
