@@ -122,6 +122,9 @@
               ];
             };
           };
+          workspaces = {
+            back_and_forth = true;
+          };
         };
 
         # Home Manager points xdg-desktop-portal at the user profile, so the
