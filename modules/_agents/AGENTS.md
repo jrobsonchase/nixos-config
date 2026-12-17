@@ -10,3 +10,12 @@ This user uses [jujutsu (jj)](https://github.com/jj-vcs/jj) for source control. 
 - Avoid `git add`, `git commit`, `git reset`, or `git checkout` — these can corrupt jj's working-copy state.
 - If a tool or script requires git, verify it won't conflict with jj before running it.
 - **Always ask before rebasing or abandoning commits** — these rewrite history and may be destructive.
+
+# Communication
+- Keep explanations high-level: what changed, why, and what it means for me. Leave out implementation details, code walkthroughs, and tool-by-tool narration unless I ask for more depth.
+- When I ask for technical detail, go as deep as the question needs.
+
+# Design and implementation
+- Favor clean interfaces and separation of concerns. Each component should have one job and a small, explicit surface.
+- Avoid coupling: components should not reach into each other's internals or depend on each other's incidental behavior. Prefer passing data over sharing state.
+- When a change would tangle two components, say so and propose the boundary before writing code.
