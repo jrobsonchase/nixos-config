@@ -1,7 +1,7 @@
 { self, inputs, ... }:
 {
   flake.homeModules.theming =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     {
       imports = [ inputs.stylix.homeModules.stylix ];
 
@@ -53,6 +53,19 @@
         # before so only the colours change.
         fonts.sizes.applications = 10;
       };
+
+      # The form autocomplete popup (suggestions under text inputs) gets
+      # its background from firefox-gnome-theme, but its text uses the
+      # FieldText system colour, which can resolve to dark text. Force the
+      # popup to the dark scheme and the theme's menu text colour.
+      programs.firefox.profiles.default.userChrome = lib.mkAfter ''
+        #PopupAutoComplete {
+          color-scheme: dark !important;
+        }
+        #PopupAutoComplete > richlistbox {
+          color: var(--gnome-menu-color) !important;
+        }
+      '';
 
       # Stylix does not set the GTK colour scheme itself. Without this,
       # libadwaita/GTK4 apps still render with the light scheme.
