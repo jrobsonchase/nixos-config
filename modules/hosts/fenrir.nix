@@ -115,7 +115,6 @@
         "127.0.0.1 registry.local"
       ];
 
-
       services.tailscale.enable = true;
 
       # Configure network proxy if necessary
@@ -326,7 +325,13 @@
         self.homeModules.claude
         self.homeModules.pi
         self.homeModules.hex
+        self.homeModules.paseo
       ];
+
+      programs.paseo = {
+        enable = true;
+        desktop = true;
+      };
 
       noctalia.calendarAccounts.work = {
         type = "google";
