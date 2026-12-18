@@ -12,6 +12,7 @@
         nodejs
         supernote-cli
         uv
+        gh
       ];
 
       home.file.".agents".source =
