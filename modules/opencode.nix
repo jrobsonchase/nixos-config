@@ -11,9 +11,13 @@
         self.homeModules.agents
       ];
 
-      home.packages = [
-        pkgs.llm-agents.opencode2-desktop
-      ];
+      home.packages =
+        with pkgs;
+        with llm-agents;
+        [
+          opencode2-desktop
+          (writeShellScriptBin "opencode" "exec -a $0 ${opencode2}/bin/opencode2 $@")
+        ];
 
       programs.opencode = {
         package = pkgs.llm-agents.opencode2;
